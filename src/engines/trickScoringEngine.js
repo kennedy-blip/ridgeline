@@ -1,0 +1,1 @@
+export function scoreTrick({airtime=0,rotation=0,grab=false,cleanLanding=true,combo=1}={}){const base=Math.round(airtime*120+Math.abs(rotation)*2.2+(grab?180:0));return{points:cleanLanding?Math.round(base*combo):0,multiplier:cleanLanding?Math.min(5,combo+.4):1,label:grab?'GRAB':Math.abs(rotation)>270?'ROTATION':'AIRTIME'};}
