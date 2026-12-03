@@ -1,0 +1,10 @@
+node_modules
+dist
+.android
+.idea
+.DS_Store
+*.log
+.env*
+!.env.example
+android/.gradle
+android/**/build
