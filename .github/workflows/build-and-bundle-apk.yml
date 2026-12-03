@@ -1,4 +1,4 @@
-name: Ridgeline Android Release
+name: Ridgeline Android Build
 on:
   push:
     tags: ['v*']
@@ -23,13 +23,18 @@ jobs:
         run: npm install
       - name: Build web app
         run: npm run build
+      - name: Preserve native adapter source
+        run: |
+          mkdir -p /tmp/ridgeline-native
+          cp android/app/src/main/java/com/ridgeline/plugins/*.java /tmp/ridgeline-native/
+          rm -rf android
       - name: Generate Android host
         run: npx cap add android
-      - name: Copy native adapter source
+      - name: Restore native adapter source
         run: |
           mkdir -p android/app/src/main/java/com/ridgeline/plugins
-          cp -R native-android-plugins/*.java android/app/src/main/java/com/ridgeline/plugins/ 2>/dev/null || true
-      - name: Build release APK
+          cp /tmp/ridgeline-native/*.java android/app/src/main/java/com/ridgeline/plugins/
+      - name: Build installable debug APK
         working-directory: android
         run: ./gradlew assembleDebug
       - name: Publish APK artifact
