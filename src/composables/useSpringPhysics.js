@@ -1,0 +1,1 @@
+export function useSpringPhysics(initial=0,{stiffness=180,damping=24}={}){let value=initial,velocity=0;return{get value(){return value;},step(target,dt){const a=-stiffness*(value-target)-damping*velocity;velocity+=a*dt;value+=velocity*dt;return value;},reset(v=0){value=v;velocity=0;}};}
