@@ -1,0 +1,1 @@
+{"rewrites":[{"source":"/api/ridgeline_dispatch","destination":"/api/ridgeline_dispatch"},{"source":"/(.*)","destination":"/index.html"}]}
